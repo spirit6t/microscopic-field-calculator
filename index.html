@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microscopic Field Calculator - Pathology Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Microscopic Field Calculator</h1>
+            <p class="subtitle">Professional tool for pathologists to calculate microscopic field measurements</p>
+        </header>
+
+        <main class="main-content">
+            <div class="calculator-card">
+                <div class="input-section">
+                    <h2>Microscope Parameters</h2>
+                    <form id="calculator-form">
+                        <div class="input-group">
+                            <label for="eyepiece-size">Eyepiece Size (mm)</label>
+                            <input type="number" id="eyepiece-size" step="0.1" min="0.1" max="50" placeholder="e.g., 18.0" required>
+                            <small class="input-help">Typical range: 10-25 mm</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="magnification">Objective Magnification</label>
+                            <input type="number" id="magnification" step="1" min="1" max="1000" placeholder="e.g., 40" required>
+                            <small class="input-help">Common values: 4x, 10x, 20x, 40x, 100x</small>
+                        </div>
+
+                        <button type="submit" id="calculate-button" class="calculate-btn">
+                            Calculate Field Measurements
+                        </button>
+                    </form>
+                </div>
+
+                <div class="results-section" id="results-section" style="display: none;">
+                    <h2>Field Measurements</h2>
+                    <div id="result" class="results-grid"></div>
+                </div>
+
+                <div class="error-section" id="error-section" style="display: none;">
+                    <div class="error-message" id="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Mitotic Counting Section -->
+            <div class="mitotic-card">
+                <div class="mitotic-input-section">
+                    <h2>Mitotic Activity Counting</h2>
+                    <div class="mitotic-controls">
+                        <div class="field-count-selector">
+                            <label>Number of High Power Fields (HPFs):</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="field-count" value="10" checked>
+                                    <span class="radio-text">10 HPFs</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="field-count" value="50">
+                                    <span class="radio-text">50 HPFs</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="current-field-info">
+                            <p id="current-field-text">Enter mitotic count for Field 1 of 10:</p>
+                        </div>
+
+                        <div class="mitotic-input-group">
+                            <label for="mitotic-count">Mitotic Count</label>
+                            <input type="number" id="mitotic-count" min="0" max="100" placeholder="Enter count" required>
+                            <small class="input-help">Number of mitoses in current field</small>
+                        </div>
+
+                        <div class="mitotic-buttons">
+                            <button type="button" id="add-mitotic-btn" class="add-mitotic-btn">
+                                Add Count
+                            </button>
+                            <button type="button" id="calculate-mitotic-btn" class="calculate-mitotic-btn" disabled>
+                                Calculate Mitotic Activity
+                            </button>
+                            <button type="button" id="reset-mitotic-btn" class="reset-mitotic-btn">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mitotic-progress" id="mitotic-progress" style="display: none;">
+                        <h3>Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="progress-text">0 of 10 fields completed</p>
+                    </div>
+
+                    <div class="mitotic-entries" id="mitotic-entries" style="display: none;">
+                        <h3>Mitotic Counts</h3>
+                        <div id="entries-list" class="entries-list"></div>
+                    </div>
+                </div>
+
+                <div class="mitotic-results-section" id="mitotic-results-section" style="display: none;">
+                    <h2>Mitotic Activity Results</h2>
+                    <div id="mitotic-result" class="mitotic-results-grid"></div>
+                </div>
+
+                <div class="mitotic-error-section" id="mitotic-error-section" style="display: none;">
+                    <div class="error-message" id="mitotic-error-message"></div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>How to Use - Field Measurements</h3>
+                <ol>
+                    <li>Enter the eyepiece field size in millimeters (usually marked on the eyepiece)</li>
+                    <li>Enter the objective magnification (4x, 10x, 20x, 40x, etc.)</li>
+                    <li>Click "Calculate Field Measurements" to get all measurements</li>
+                </ol>
+
+                <h3>How to Use - Mitotic Counting</h3>
+                <ol>
+                    <li>Select number of HPFs to count (10 or 50)</li>
+                    <li>Enter mitotic count for each field sequentially</li>
+                    <li>Click "Add Count" after each field</li>
+                    <li>Click "Calculate Mitotic Activity" when all fields are completed</li>
+                    <li>View average and cumulative mitotic counts</li>
+                </ol>
+
+                <h3>Common Eyepiece Sizes</h3>
+                <ul>
+                    <li><strong>10x eyepiece:</strong> Typically 18-20 mm field</li>
+                    <li><strong>12.5x eyepiece:</strong> Typically 16-18 mm field</li>
+                    <li><strong>15x eyepiece:</strong> Typically 14-16 mm field</li>
+                </ul>
+
+                <h3>Mitotic Counting Guidelines</h3>
+                <ul>
+                    <li><strong>High Power Field:</strong> Typically 40x objective magnification</li>
+                    <li><strong>Count all mitoses:</strong> Including prophase, metaphase, anaphase, telophase</li>
+                    <li><strong>Systematic counting:</strong> Move systematically across the tissue</li>
+                    <li><strong>Standard practice:</strong> Count 10 HPFs for most tumors, 50 HPFs for research</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
